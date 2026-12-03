@@ -1,0 +1,868 @@
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIDNIGHT — Digital Space</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg: #080710;
+    --purple: #9865ff;
+    --blue: #5d9cff;
+    --text: #f5f2ff;
+    --muted: #89849e;
+    --card: rgba(255,255,255,.035);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* BACKGROUND */
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+}
+
+.glow {
+    position: absolute;
+    width: 650px;
+    height: 650px;
+    border-radius: 50%;
+    filter: blur(150px);
+    opacity: .18;
+    background: #7139ff;
+    animation: glowMove 15s infinite alternate;
+}
+
+.glow.one {
+    top: -300px;
+    left: -200px;
+}
+
+.glow.two {
+    bottom: -350px;
+    right: -200px;
+    background: #235aff;
+    animation-delay: -5s;
+}
+
+@keyframes glowMove {
+    to {
+        transform: translate(200px,150px) scale(1.3);
+    }
+}
+
+.grid {
+    position: absolute;
+    inset: 0;
+    opacity: .13;
+    background-image:
+        linear-gradient(rgba(150,120,255,.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(150,120,255,.12) 1px, transparent 1px);
+    background-size: 65px 65px;
+    mask-image: linear-gradient(to bottom, black, transparent);
+}
+
+/* NAVIGATION */
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 25px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 100;
+    background: rgba(8,7,16,.65);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,.04);
+}
+
+.logo {
+    font-family: 'Space Grotesk';
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--purple);
+}
+
+nav {
+    display: flex;
+    gap: 35px;
+}
+
+nav a {
+    color: var(--muted);
+    font-size: 13px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: white;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 100vh;
+    padding: 150px 8% 100px;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 17px;
+    border: 1px solid rgba(155,110,255,.3);
+    border-radius: 50px;
+    color: #c4aaff;
+    background: rgba(130,80,255,.08);
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 35px;
+}
+
+.tag::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    background: #a77aff;
+    border-radius: 50%;
+    box-shadow: 0 0 15px #a77aff;
+}
+
+h1 {
+    font-family: 'Space Grotesk';
+    font-size: clamp(55px, 9vw, 115px);
+    line-height: .98;
+    letter-spacing: -7px;
+    font-weight: 700;
+    animation: titleIn 1.2s ease both;
+}
+
+h1 span {
+    display: block;
+    background: linear-gradient(100deg, #a47aff, #659eff, #c39aff);
+    background-size: 200%;
+    color: transparent;
+    background-clip: text;
+    animation: gradient 5s infinite alternate;
+}
+
+@keyframes gradient {
+    to { background-position: 100% 50%; }
+}
+
+@keyframes titleIn {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+        filter: blur(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+.hero-description {
+    margin-top: 35px;
+    max-width: 550px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 16px 28px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: .3s;
+    border: 1px solid transparent;
+}
+
+.btn-primary {
+    background: linear-gradient(110deg, #8154ef, #5988ff);
+    color: white;
+    box-shadow: 0 5px 30px rgba(125,85,255,.2);
+}
+
+.btn-primary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 40px rgba(125,85,255,.45);
+}
+
+.btn-secondary {
+    border-color: rgba(255,255,255,.15);
+    color: white;
+    background: rgba(255,255,255,.03);
+}
+
+.btn-secondary:hover {
+    border-color: var(--purple);
+    background: rgba(150,100,255,.1);
+}
+
+/* HERO DECORATION */
+
+.hero-orbit {
+    position: absolute;
+    right: 10%;
+    top: 25%;
+    width: 300px;
+    height: 300px;
+    border: 1px solid rgba(150,100,255,.2);
+    border-radius: 50%;
+    animation: rotate 25s linear infinite;
+}
+
+.hero-orbit::before,
+.hero-orbit::after {
+    content: "";
+    position: absolute;
+    inset: 35px;
+    border: 1px solid rgba(100,150,255,.2);
+    border-radius: 50%;
+}
+
+.hero-orbit::after {
+    inset: 75px;
+    border-color: rgba(180,120,255,.3);
+}
+
+.orbit-core {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 70px;
+    height: 70px;
+    transform: translate(-50%,-50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, #d3b5ff, #8c50ff 50%, transparent 75%);
+    filter: blur(3px);
+    box-shadow: 0 0 70px #854cff;
+}
+
+@keyframes rotate {
+    to { transform: rotate(360deg); }
+}
+
+/* SECTION */
+
+section.content-section {
+    padding: 120px 8%;
+}
+
+.section-heading {
+    margin-bottom: 55px;
+}
+
+.section-heading small {
+    color: var(--purple);
+    letter-spacing: 4px;
+    font-size: 10px;
+}
+
+.section-heading h2 {
+    font-family: 'Space Grotesk';
+    font-size: clamp(35px, 5vw, 60px);
+    margin-top: 15px;
+    letter-spacing: -2px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+/* 3D MODELS */
+
+.models {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+}
+
+.model-card {
+    border: 1px solid rgba(255,255,255,.08);
+    background: var(--card);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: .4s;
+}
+
+.model-card:hover {
+    border-color: rgba(160,110,255,.6);
+    transform: translateY(-8px);
+    box-shadow: 0 20px 60px rgba(90,50,180,.12);
+}
+
+.model-view {
+    height: 280px;
+    position: relative;
+    background:
+        radial-gradient(circle at center, rgba(120,70,255,.15), transparent 70%),
+        rgba(255,255,255,.015);
+}
+
+.model-view canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.model-info {
+    padding: 23px;
+    border-top: 1px solid rgba(255,255,255,.06);
+}
+
+.model-info small {
+    color: var(--purple);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.model-info h3 {
+    margin-top: 10px;
+    font-family: 'Space Grotesk';
+    font-size: 20px;
+}
+
+.model-info p {
+    color: var(--muted);
+    margin-top: 8px;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* FEATURE CARDS */
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.feature {
+    padding: 35px;
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 15px;
+    transition: .4s;
+}
+
+.feature:hover {
+    background: rgba(130,80,255,.08);
+    border-color: rgba(150,100,255,.4);
+}
+
+.feature-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    background: rgba(140,90,255,.15);
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+
+.feature h3 {
+    font-family: 'Space Grotesk';
+    font-size: 19px;
+}
+
+.feature p {
+    margin-top: 13px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* CONTACT */
+
+.contact {
+    margin: 80px 8% 100px;
+    padding: 90px 30px;
+    text-align: center;
+    border-radius: 25px;
+    border: 1px solid rgba(150,100,255,.2);
+    background:
+        radial-gradient(ellipse at center, rgba(115,65,255,.18), transparent 70%),
+        rgba(255,255,255,.02);
+}
+
+.contact h2 {
+    font-family: 'Space Grotesk';
+    font-size: clamp(35px, 6vw, 65px);
+}
+
+.contact p {
+    color: var(--muted);
+    margin: 20px 0 30px;
+    font-size: 13px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 35px 8%;
+    border-top: 1px solid rgba(255,255,255,.07);
+    display: flex;
+    justify-content: space-between;
+    color: #77718b;
+    font-size: 11px;
+}
+
+/* REVEAL */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 1s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width:900px) {
+    .hero-orbit { opacity: .3; right: -100px; }
+    .models, .features { grid-template-columns: 1fr 1fr; }
+}
+
+@media(max-width:600px) {
+    header { padding: 20px 6%; }
+    nav { display: none; }
+    .hero { padding-left: 6%; }
+    h1 { letter-spacing: -4px; }
+    .models, .features { grid-template-columns: 1fr; }
+    section.content-section { padding: 80px 6%; }
+    .contact { margin: 40px 6% 70px; }
+    footer { gap: 15px; flex-direction: column; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background">
+    <div class="glow one"></div>
+    <div class="glow two"></div>
+    <div class="grid"></div>
+</div>
+
+<header>
+    <div>
+    <a href="#" class="logo">MID<span>NIGHT.</span></a>
+    </div>
+    <nav>
+        <a href="#home">Главная</a>
+        <a href="#models">3D Модели</a>
+        <a href="#features">Возможности</a>
+        <a href="#contact">Контакты</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="tag">DIGITAL EXPERIENCE / 2026</div>
+
+        <h1>
+            CREATE<br>
+            <span>YOUR WORLD.</span>
+        </h1>
+
+        <p class="hero-description">
+            Исследуй пространство цифрового творчества.
+            Технологии, дизайн и трёхмерная графика
+            объединяются в одном месте.
+        </p>
+
+        <div class="buttons">
+            <a href="#models" class="btn btn-primary">Исследовать →</a>
+            <a href="#features" class="btn btn-secondary">Подробнее</a>
+        </div>
+
+    </div>
+
+    <div class="hero-orbit">
+        <div class="orbit-core"></div>
+    </div>
+
+</section>
+
+<!-- MODELS -->
+
+<section class="content-section" id="models">
+
+    <div class="section-heading reveal">
+        <small>01 / COLLECTION</small>
+        <h2>3D Collection</h2>
+        <p>Коллекция цифровых объектов и трёхмерных моделей.</p>
+    </div>
+
+    <div class="models">
+
+        <div class="model-card reveal">
+            <div class="model-view" id="model1"></div>
+            <div class="model-info">
+                <small>MODEL / 001</small>
+                <h3>Digital Object</h3>
+                <p>Трёхмерная модель с динамическим освещением.</p>
+            </div>
+        </div>
+
+        <div class="model-card reveal">
+            <div class="model-view" id="model2"></div>
+            <div class="model-info">
+                <small>MODEL / 002</small>
+                <h3>Abstract Form</h3>
+                <p>Исследование геометрии и пространственных форм.</p>
+            </div>
+        </div>
+
+        <div class="model-card reveal">
+            <div class="model-view" id="model3"></div>
+            <div class="model-info">
+                <small>MODEL / 003</small>
+                <h3>Cube</h3>
+                <p>Трёхмерный куб с динамическим освещением.</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="content-section" id="features">
+
+    <div class="section-heading reveal">
+        <small>02 / CAPABILITIES</small>
+        <h2>Beyond Imagination</h2>
+        <p>Инструменты для создания цифрового пространства.</p>
+    </div>
+
+    <div class="features">
+
+        <div class="feature reveal">
+            <div class="feature-icon">✦</div>
+            <h3>Creative Design</h3>
+            <p>Современные визуальные решения и уникальный стиль.</p>
+        </div>
+
+        <div class="feature reveal">
+            <div class="feature-icon">◈</div>
+            <h3>3D Graphics</h3>
+            <p>Трёхмерные объекты, интерактивность и анимации.</p>
+        </div>
+
+        <div class="feature reveal">
+            <div class="feature-icon">⌘</div>
+            <h3>Technology</h3>
+            <p>Современные веб-технологии и цифровые инструменты.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact reveal" id="contact">
+    <h2>LET'S CREATE<br>SOMETHING.</h2>
+    <p>Идеи превращаются в реальность.</p>
+    <a href="#home" class="btn btn-primary">Вернуться наверх ↑</a>
+</section>
+
+<footer>
+    <div>MIDNIGHT. © 2026</div>
+    <div>DESIGNED FOR DIGITAL CREATIVITY</div>
+</footer>
+
+<!-- THREE.JS -->
+
+<script type="importmap">
+{
+    "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+}
+</script>
+
+<script type="module">
+
+import * as THREE from 'three';
+import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
+
+// 3D MODEL SYSTEM
+
+const models = [
+    { id: 'model1', file: 'model1.obj', color: 0x9865ff },
+    { id: 'model2', file: 'model2.obj', color: 0x5d9cff },
+    { id: 'model3', file: null, color: 0xc28aff }
+];
+
+const loader = new OBJLoader();
+const scenes = [];
+
+models.forEach((data, index) => {
+
+    const container = document.getElementById(data.id);
+
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(
+        45,
+        container.clientWidth / container.clientHeight,
+        0.1,
+        100
+    );
+
+    camera.position.z = 4;
+
+    const renderer = new THREE.WebGLRenderer({
+        alpha: true,
+        antialias: true
+    });
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(container.clientWidth, container.clientHeight);
+
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    container.appendChild(renderer.domElement);
+
+    scene.add(new THREE.AmbientLight(0xffffff, 1.5));
+
+    const light = new THREE.PointLight(data.color, 25);
+    light.position.set(3, 3, 4);
+    scene.add(light);
+
+    const fillLight = new THREE.PointLight(0xffffff, 8);
+    fillLight.position.set(-3, -2, 3);
+    scene.add(fillLight);
+
+    const group = new THREE.Group();
+    scene.add(group);
+
+    // PLACEHOLDER
+
+    const geometry = index === 0
+        ? new THREE.IcosahedronGeometry(1, 1)
+        : index === 1
+        ? new THREE.TorusKnotGeometry(.7, .22, 100, 16)
+        : new THREE.BoxGeometry(1.55, 1.55, 1.55);
+
+    const material = new THREE.MeshStandardMaterial({
+        color: data.color,
+        metalness: .65,
+        roughness: .25,
+        wireframe: false
+    });
+
+    const placeholder = new THREE.Mesh(geometry, material);
+    group.add(placeholder);
+
+    // LOAD OBJ
+
+    if (data.file) {
+        loader.load(
+            data.file,
+            (object) => {
+
+                group.remove(placeholder);
+
+                const box = new THREE.Box3().setFromObject(object);
+                const size = box.getSize(new THREE.Vector3());
+                const center = box.getCenter(new THREE.Vector3());
+
+                object.position.sub(center);
+
+                const maxSize = Math.max(size.x, size.y, size.z);
+
+                if (maxSize > 0) {
+                    object.scale.setScalar(2 / maxSize);
+                }
+
+                object.traverse(child => {
+                    if (child.isMesh) {
+                        child.material = new THREE.MeshStandardMaterial({
+                            color: data.color,
+                            metalness: .55,
+                            roughness: .3
+                        });
+                    }
+                });
+
+                group.add(object);
+            },
+            undefined,
+            () => {
+                console.log(data.file + ' отсутствует. Используется заглушка.');
+            }
+        );
+    }
+
+    scenes.push({
+        scene,
+        camera,
+        renderer,
+        group,
+        container,
+        index
+    });
+
+});
+
+// ANIMATION
+
+function animate() {
+
+    requestAnimationFrame(animate);
+
+    scenes.forEach(item => {
+
+        item.group.rotation.y += .006 + item.index * .002;
+        item.group.rotation.x = Math.sin(Date.now() * .0005) * .15;
+
+        item.renderer.render(item.scene, item.camera);
+
+    });
+
+}
+
+animate();
+
+// RESIZE
+
+window.addEventListener('resize', () => {
+
+    scenes.forEach(item => {
+
+        const w = item.container.clientWidth;
+        const h = item.container.clientHeight;
+
+        item.camera.aspect = w / h;
+        item.camera.updateProjectionMatrix();
+
+        item.renderer.setSize(w, h);
+
+    });
+
+});
+
+</script>
+
+<script>
+
+// SCROLL ANIMATIONS
+
+const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if(entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
+
+    });
+
+}, { threshold: .12 });
+
+document.querySelectorAll('.reveal').forEach(el => {
+    observer.observe(el);
+});
+
+// BUTTON SOUND
+
+const clickSound = new Audio('click.mp3');
+clickSound.volume = .35;
+
+document.querySelectorAll('a, button').forEach(button => {
+
+    button.addEventListener('click', () => {
+
+        clickSound.currentTime = 0;
+
+        clickSound.play().catch(() => {});
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
+
